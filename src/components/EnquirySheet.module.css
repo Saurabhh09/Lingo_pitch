@@ -1,0 +1,143 @@
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+}
+
+.summaryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summaryLabel {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+}
+
+.summaryValue {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  word-break: break-word;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--color-ink);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 170px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--color-rule);
+  background: var(--color-panel);
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.textarea:focus-visible {
+  border-color: var(--color-primary);
+}
+
+.planRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.planChip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--color-rule);
+  background: var(--color-panel);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.planChipActive {
+  border-color: var(--color-primary);
+  background: var(--color-lavender);
+  color: var(--color-primary);
+}
+
+.addOnChip {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-rule);
+  background: var(--color-panel);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.addOnChipActive {
+  border-color: var(--color-primary);
+  background: var(--color-lavender);
+  color: var(--color-primary);
+}
+
+.clearBtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: underline;
+  min-height: 32px;
+}
+
+.privacyNote {
+  font-size: 0.84rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.status {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.statusOk {
+  background: var(--color-sprout-pale);
+  color: var(--color-sprout-ink);
+  border: 1px solid #b6e39d;
+}
+
+.statusWarn {
+  background: var(--color-amber-soft);
+  color: var(--color-amber-ink);
+  border: 1px solid #f0cf95;
+}

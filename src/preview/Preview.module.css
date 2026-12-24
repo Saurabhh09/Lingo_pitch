@@ -1,0 +1,596 @@
+/* Scoped product preview styles — never leak to the sales page */
+.scope {
+  color: var(--pv-ink);
+  font-family: var(--font-sans);
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+.phoneFrame {
+  width: 100%;
+  max-width: 372px;
+  margin-inline: auto;
+  background: #1a192a;
+  border-radius: 34px;
+  padding: 7px;
+  box-shadow: 0 26px 56px -22px rgba(25, 24, 44, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+@media (min-width: 420px) {
+  .phoneFrame {
+    border-radius: 38px;
+    padding: 10px;
+  }
+}
+
+.phoneInner {
+  background: var(--pv-bg);
+  border-radius: 30px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 640px;
+  max-height: 78vh;
+  min-height: 500px;
+  position: relative;
+}
+
+.phoneCompact .phoneInner {
+  height: 540px;
+  min-height: 460px;
+}
+
+.phoneNotch {
+  height: 22px;
+  background: var(--pv-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.notchPill {
+  width: 72px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--pv-border);
+}
+
+.desktopFrame {
+  width: 100%;
+  background: var(--pv-bg);
+  border-radius: 22px;
+  border: 1.5px solid var(--color-rule);
+  box-shadow: 0 22px 48px -24px rgba(25, 24, 44, 0.25);
+  overflow: hidden;
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+}
+
+.desktopGrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  min-height: 560px;
+}
+
+@media (min-width: 1200px) {
+  .desktopGrid {
+    grid-template-columns: 204px minmax(0, 1fr) 230px;
+  }
+}
+
+.desktopSidebar {
+  background: var(--pv-surface);
+  border-right: 1px solid var(--pv-border);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.desktopMain {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--pv-bg);
+}
+
+.desktopAside {
+  display: none;
+  background: var(--pv-surface);
+  border-left: 1px solid var(--pv-border);
+  padding: 16px 14px;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 1200px) {
+  .desktopAside {
+    display: flex;
+  }
+}
+
+/* App internal header */
+.appHeader {
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--pv-bg);
+  border-bottom: 1px solid var(--pv-border);
+  flex-shrink: 0;
+}
+
+.appBrandGroup {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.appBrandText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.appName {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--pv-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.academySub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--pv-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statPills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.statPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border: 1px solid var(--pv-border);
+  background: var(--pv-surface);
+  color: var(--pv-ink);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.pillStreak {
+  border-color: #f3c478;
+  background: var(--pv-surface);
+}
+
+.pillXp {
+  border-color: #8dd667;
+  background: var(--pv-surface);
+}
+
+/* Scroll body */
+.scrollArea {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scrollAreaWithNav {
+  padding-bottom: 18px;
+}
+
+/* Floating rounded bottom nav matching reference aesthetic without overlapping content */
+.bottomNavWrap {
+  padding: 6px 10px 10px;
+  background: var(--pv-bg);
+  flex-shrink: 0;
+}
+
+.bottomNav {
+  background: var(--pv-nav-bg);
+  border: 1px solid var(--pv-border);
+  border-radius: 999px;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  box-shadow: 0 6px 20px -10px rgba(25, 24, 44, 0.22);
+}
+
+.navTab {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--pv-nav-ink);
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 1px;
+  font-size: 0.56rem;
+  font-weight: 700;
+  min-width: 0;
+  overflow: hidden;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+@media (min-width: 400px) {
+  .navTab {
+    font-size: 0.62rem;
+    padding: 4px 2px;
+  }
+}
+
+.navTabActive {
+  background: var(--pv-primary-fill);
+  color: var(--pv-primary-fill-ink);
+}
+
+.sideNavBtn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--pv-btn-radius, 12px);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pv-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  width: 100%;
+  text-align: left;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.sideNavBtn:hover {
+  background: var(--pv-surface-soft);
+  color: var(--pv-ink);
+}
+
+.sideNavBtnActive {
+  background: var(--pv-primary-fill);
+  color: var(--pv-primary-fill-ink);
+}
+
+/* Tactile preview cards */
+.card {
+  background: var(--pv-surface);
+  border: var(--pv-border-w, 1px) solid var(--pv-border);
+  border-radius: var(--pv-card-radius, 20px);
+  padding: 14px;
+  box-shadow: var(--pv-card-shadow, 0 3px 0 var(--pv-shadow));
+}
+
+.cardButton {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cardButton:hover {
+  border-color: var(--pv-primary-border);
+}
+
+.heroBanner {
+  background: var(--pv-primary-soft);
+  border: var(--pv-border-w, 1px) solid var(--pv-border);
+  border-radius: var(--pv-card-radius, 20px);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eyebrowSmall {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pv-primary-text);
+}
+
+.screenHeading {
+  font-size: 1.25rem;
+  line-height: 1.15;
+  font-weight: 800;
+  color: var(--pv-ink);
+  word-break: break-word;
+}
+
+.screenSub {
+  font-size: 0.82rem;
+  color: var(--pv-muted);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--pv-surface-soft);
+  overflow: hidden;
+  border: 1px solid var(--pv-border);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--pv-primary-fill);
+  transition: width 260ms ease;
+}
+
+.metricGrid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metricTile {
+  background: var(--pv-surface);
+  border: var(--pv-border-w, 1px) solid var(--pv-border);
+  border-radius: var(--pv-card-radius, 18px);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  box-shadow: var(--pv-card-shadow, 0 3px 0 var(--pv-shadow));
+  cursor: pointer;
+}
+
+.metricValue {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--pv-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.metricLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--pv-muted);
+}
+
+.actionBtn {
+  min-height: 46px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--pv-btn-radius, 12px);
+  border: 1px solid transparent;
+  background: var(--pv-primary-fill);
+  color: var(--pv-primary-fill-ink);
+  font-size: 0.86rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: var(--pv-btn-shadow, 0 3px 0 rgba(0, 0, 0, 0.2));
+  transition: transform 120ms ease;
+}
+
+.actionBtn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.actionBtnSecondary {
+  background: var(--pv-surface);
+  color: var(--pv-ink);
+  border: 1.5px solid var(--pv-border);
+  box-shadow: 0 2px 0 var(--pv-shadow);
+}
+
+.actionBtnSecondary:hover {
+  border-color: var(--pv-primary-border);
+}
+
+.quickRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Learn path */
+.pathItem {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.pathRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pathNode {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  background: var(--pv-primary-fill);
+  color: var(--pv-primary-fill-ink);
+  box-shadow: 0 0 0 5px var(--pv-primary-soft);
+}
+
+.pathNodeLocked {
+  background: var(--pv-surface-soft);
+  color: var(--pv-muted);
+  box-shadow: none;
+  border: 1px solid var(--pv-border);
+}
+
+.pathDash {
+  width: 2px;
+  height: 18px;
+  border-left: 2px dashed var(--pv-border);
+  margin-block: 4px;
+}
+
+/* Quiz options inside preview */
+.optionList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.optionBtn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--pv-border);
+  background: var(--pv-surface);
+  color: var(--pv-ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 2px 0 var(--pv-shadow);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.optionBtn:hover:not(:disabled) {
+  border-color: var(--pv-primary-border);
+}
+
+.optionSelectedCorrect {
+  background: var(--pv-success-bg);
+  color: var(--pv-success-ink);
+  border-color: var(--pv-success-border);
+}
+
+.optionSelectedWrong {
+  background: var(--pv-error-bg);
+  color: var(--pv-error-ink);
+  border-color: var(--pv-error-border);
+}
+
+.optionKey {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--pv-surface-soft);
+  color: var(--pv-ink);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.feedbackBox {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.feedbackOk {
+  background: var(--pv-success-bg);
+  color: var(--pv-success-ink);
+  border: 1px solid var(--pv-success-border);
+}
+
+.feedbackWarn {
+  background: var(--pv-error-bg);
+  color: var(--pv-error-ink);
+  border: 1px solid var(--pv-error-border);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--pv-border);
+  background: var(--pv-surface);
+  color: var(--pv-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.chipActive {
+  background: var(--pv-primary-fill);
+  color: var(--pv-primary-fill-ink);
+  border-color: transparent;
+}
+
+/* Splash hero card */
+.splashMascotCard {
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1.5px solid var(--pv-border);
+  background: #e9f5df;
+  aspect-ratio: 16 / 10;
+}
+
+.splashMascotImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.mottoPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: var(--pv-secondary-soft);
+  color: var(--pv-secondary-text);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+/* Hacker mini card inside PlayScreen */
+.hackerCard {
+  background: #0b1113;
+  color: #dcfff2;
+  border: 1px solid #26785d;
+  border-radius: 16px;
+  padding: 12px;
+  font-family: var(--font-mono);
+}

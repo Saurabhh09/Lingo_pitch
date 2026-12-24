@@ -1,0 +1,67 @@
+.wrap {
+  background: var(--color-paper);
+}
+
+.list {
+  margin-top: 32px;
+  max-width: 860px;
+  border-top: 1px solid var(--color-rule);
+}
+
+.item {
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.summary {
+  min-height: 58px;
+  padding: 16px 4px;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.answer {
+  padding: 0 4px 18px;
+  color: var(--color-muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  max-width: 72ch;
+}
+
+.contactCard {
+  margin-top: 56px;
+  background: var(--color-panel);
+  border: 1.5px solid var(--color-rule);
+  border-radius: 30px;
+  padding: 36px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 768px) {
+  .contactCard {
+    padding: 56px 40px;
+  }
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}

@@ -1,0 +1,118 @@
+.sectionWrap {
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-panel);
+}
+
+.layout {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px;
+    align-items: start;
+  }
+}
+
+.layout > * {
+  min-width: 0;
+}
+
+.moments {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.momentBtn {
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1.5px solid var(--color-rule);
+  background: var(--color-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.momentBtn:hover {
+  border-color: #bcb6e0;
+}
+
+.momentBtnActive {
+  border-color: var(--color-primary);
+  background: var(--color-lavender);
+}
+
+.momentMeta {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+}
+
+.momentTitle {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.stage {
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-rule);
+  border-radius: 26px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.sampleCard {
+  background: var(--color-panel);
+  border: 1.5px solid var(--color-rule);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sampleTag {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--color-sprout-ink);
+  background: var(--color-sprout-pale);
+  border: 1px solid #b9e59e;
+  padding: 4px 10px;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+
+.sampleTitle {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.sampleBody {
+  color: var(--color-muted);
+  font-size: 1rem;
+}
+
+.jumpLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  min-height: 44px;
+  text-decoration: none;
+}

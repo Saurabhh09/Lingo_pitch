@@ -1,0 +1,57 @@
+:root {
+  /* Sales page surfaces */
+  --color-paper: #fbfaf6;
+  --color-panel: #ffffff;
+  --color-lavender: #f0eeff;
+  --color-dark: #181632;
+  --color-dark-surface: #221f45;
+
+  /* Text and actions */
+  --color-ink: #19182c;
+  --color-muted: #55546b;
+  --color-primary: #5137d5;
+  --color-primary-pressed: #3926a8;
+  --color-primary-soft: #eae6ff;
+  --color-rule: #dcd9e6;
+
+  /* Product accents (used tastefully on sales site) */
+  --color-sprout-soft: #ddf7c6;
+  --color-sprout-pale: #f0f9e9;
+  --color-sprout-ink: #287643;
+  --color-sprout: #69ce18;
+  --color-sprout-deep: #4aa30e;
+  --color-amber: #ffb54a;
+  --color-amber-ink: #7a4600;
+  --color-amber-soft: #fff4e0;
+  --color-danger: #b42336;
+  --color-danger-soft: #fdeeee;
+
+  /* Typography */
+  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  /* Geometry */
+  --max-width: 1184px;
+  --gutter: 24px;
+  --mobile-margin: 20px;
+  --section-py-desktop: 96px;
+  --section-py-mobile: 56px;
+  --header-height: 68px;
+
+  --radius-btn: 14px;
+  --radius-card: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --radius-phone: 34px;
+
+  /* Shadows */
+  --shadow-soft: 0 12px 32px -12px rgba(25, 24, 44, 0.08);
+  --shadow-card: 0 3px 0 #e6e2d6, 0 14px 36px -20px rgba(25, 24, 44, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(81, 55, 213, 0.35);
+
+  /* Z-index scale */
+  --z-header: 40;
+  --z-modal: 80;
+  --z-skip: 100;
+}

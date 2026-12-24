@@ -1,0 +1,61 @@
+.wrap {
+  background: var(--color-panel);
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.card {
+  margin-top: 28px;
+  padding: 28px;
+  border-radius: 26px;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-rule);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 1024px) {
+  .card {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    padding: 36px;
+    gap: 36px;
+  }
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.stepPill {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--color-sprout-pale);
+  color: var(--color-sprout-ink);
+  border: 1px solid #b6e39d;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.noticeBox {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--color-lavender);
+  border: 1px solid var(--color-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}

@@ -1,0 +1,296 @@
+.darkSection {
+  background: var(--color-dark);
+  color: #f4f5fc;
+}
+
+.layout {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+.layout > * {
+  min-width: 0;
+}
+
+.controlCard {
+  background: var(--color-dark-surface);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.groupLabel {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b7bad9;
+  margin-bottom: 8px;
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.segBtn {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e6e7f7;
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.segBtnActive {
+  background: #5137d5;
+  border-color: #826dff;
+  color: #ffffff;
+}
+
+.roomBadge {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.roomCode {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #7bf0c8;
+}
+
+/* Isolated Game Panel — Hacker theme lives ONLY here */
+.gamePanel {
+  background: #ffffff;
+  color: #19182c;
+  border-radius: 26px;
+  padding: 24px;
+  border: 1.5px solid #dcd9e6;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+@media (min-width: 768px) {
+  .gamePanel {
+    padding: 32px;
+  }
+}
+
+.hackerPanel {
+  background: #0a1012;
+  color: #e0fff4;
+  border: 1.5px solid #2b8a6b;
+  box-shadow: 0 0 0 1px rgba(102, 242, 194, 0.2), 0 24px 60px -24px rgba(37, 220, 204, 0.28);
+}
+
+.panelTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(25, 24, 44, 0.1);
+}
+
+.hackerPanel .panelTop {
+  border-bottom-color: rgba(102, 242, 194, 0.22);
+}
+
+.hackerHeading {
+  font-family: var(--font-mono);
+  color: #66f2c2;
+  letter-spacing: 0.03em;
+}
+
+.simLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: #f0eeff;
+  color: #5137d5;
+}
+
+.hackerPanel .simLabel {
+  background: #122723;
+  color: #66f2c2;
+  border: 1px solid #2b8a6b;
+  font-family: var(--font-mono);
+}
+
+.optionList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.optionBtn {
+  min-height: 54px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #dcd9e6;
+  background: #fbfaf6;
+  color: #19182c;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.optionBtn:hover:not(:disabled) {
+  border-color: #5137d5;
+}
+
+.hackerPanel .optionBtn {
+  background: #111c20;
+  border-color: #245749;
+  color: #e0fff4;
+  font-family: var(--font-mono);
+}
+
+.hackerPanel .optionBtn:hover:not(:disabled) {
+  border-color: #66f2c2;
+}
+
+.optionKey {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #dcd9e6;
+  color: #19182c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.84rem;
+  flex-shrink: 0;
+}
+
+.hackerPanel .optionKey {
+  background: #0a1012;
+  border-color: #2b8a6b;
+  color: #66f2c2;
+}
+
+.optCorrect {
+  background: #e9f8e2 !important;
+  border-color: #69ce18 !important;
+  color: #1f6337 !important;
+}
+
+.hackerPanel .optCorrect {
+  background: #14362a !important;
+  border-color: #66f2c2 !important;
+  color: #baffea !important;
+}
+
+.optWrong {
+  background: #fdeeee !important;
+  border-color: #d64556 !important;
+  color: #9b2231 !important;
+}
+
+.boxGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mysteryBox {
+  min-height: 92px;
+  border-radius: 16px;
+  border: 1.5px solid #2b8a6b;
+  background: #102022;
+  color: #e0fff4;
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  font-weight: 700;
+  transition: transform 200ms ease, border-color 180ms ease;
+}
+
+.mysteryBox:hover:not(:disabled) {
+  transform: translateY(-4px) rotate(-1deg);
+  border-color: #66f2c2;
+}
+
+.mysteryBoxChosen {
+  border-color: #66f2c2;
+  background: #173b33;
+  transform: scale(1.03);
+}
+
+.mysteryBox:disabled:not(.mysteryBoxChosen) {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.standings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.standingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #f5f3fb;
+  color: #19182c;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.hackerPanel .standingRow {
+  background: #122124;
+  color: #dcfff2;
+  border: 1px solid #214e41;
+  font-family: var(--font-mono);
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

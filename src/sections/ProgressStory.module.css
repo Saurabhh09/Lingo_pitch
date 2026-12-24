@@ -1,0 +1,154 @@
+.wrap {
+  background: var(--color-paper);
+}
+
+.metricsRow {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .metricsRow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.metricCard {
+  background: var(--color-panel);
+  border: 1.5px solid var(--color-rule);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--shadow-card);
+}
+
+.metricVal {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.metricLabel {
+  font-size: 0.86rem;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.delta {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--color-sprout-ink);
+}
+
+.reminderBar {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--color-lavender);
+  border: 1px solid var(--color-rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.useCaseLayout {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .useCaseLayout {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: 36px;
+  }
+}
+
+.useCaseLayout > * {
+  min-width: 0;
+}
+
+.useCaseList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-rule);
+}
+
+.useCaseBtn {
+  width: 100%;
+  text-align: left;
+  padding: 16px 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-rule);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background-color 140ms ease;
+}
+
+.useCaseBtn:hover {
+  background: rgba(81, 55, 213, 0.04);
+}
+
+.useCaseBtnActive {
+  background: var(--color-lavender);
+  border-radius: 12px;
+  border-bottom-color: transparent;
+}
+
+.useCaseTitle {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.useCaseExample {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-top: 3px;
+}
+
+.illustrationCard {
+  background: var(--color-panel);
+  border: 1.5px solid var(--color-rule);
+  border-radius: 26px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-card);
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+}
+
+.momentTag {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--color-sprout-pale);
+  color: var(--color-sprout-ink);
+  border: 1px solid #b6e39d;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.previewBox {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-rule);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
