@@ -28,7 +28,16 @@ describe('updated pricing, add-ons, enquiry and release switches', () => {
       DEV: false,
     })
 
-    expect(container.innerHTML).not.toContain('lingo-ruby-three.vercel.app')
+    const mainContent = document.querySelector('main')!
+    const footerContent = document.querySelector('footer')!
+    expect(mainContent.innerHTML).not.toContain('lingo-ruby-three.vercel.app')
+    expect(footerContent.innerHTML).not.toContain('lingo-ruby-three.vercel.app')
+
+    const headerBetaLink = within(document.querySelector('header')!).getByRole('link', {
+      name: /Test beta app/i,
+    })
+    expect(headerBetaLink).toHaveAttribute('href', 'https://lingo-ruby-three.vercel.app/')
+    expect(headerBetaLink).toHaveAttribute('rel', 'noopener noreferrer')
     expect(
       screen.getAllByRole('button', { name: /Request access to the working beta/i }).length,
     ).toBeGreaterThanOrEqual(2)

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Menu } from 'lucide-react'
+import { ArrowUpRight, Menu } from 'lucide-react'
+import { SITE_CONFIG } from '../config/site'
 import { SproutMark } from './BrandAtoms'
 import { Button, ButtonLink } from './Button'
 import { Dialog } from './Dialog'
@@ -75,6 +76,16 @@ export function Header({ onJumpToStudio }: { onJumpToStudio: () => void }) {
           >
             Preview your app
           </ButtonLink>
+          <ButtonLink
+            variant="secondary"
+            compact
+            href={SITE_CONFIG.betaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Test beta app</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </ButtonLink>
         </div>
 
         <button
@@ -105,7 +116,7 @@ export function Header({ onJumpToStudio }: { onJumpToStudio: () => void }) {
               {item.label}
             </a>
           ))}
-          <div style={{ marginTop: 12 }}>
+          <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
             <Button
               variant="primary"
               full
@@ -116,6 +127,17 @@ export function Header({ onJumpToStudio }: { onJumpToStudio: () => void }) {
             >
               Preview your app
             </Button>
+            <ButtonLink
+              variant="secondary"
+              full
+              href={SITE_CONFIG.betaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+            >
+              <span>Test beta app</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </ButtonLink>
           </div>
         </div>
       </Dialog>
