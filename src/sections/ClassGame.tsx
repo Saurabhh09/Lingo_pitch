@@ -66,7 +66,7 @@ export function ClassGame() {
                 </button>
               </div>
               <span style={{ display: 'block', fontSize: '0.75rem', color: '#b7bad9', marginTop: 6 }}>
-                Friends, private rooms &amp; spectating: Professional and above.
+                Professional and above.
               </span>
             </div>
 
@@ -92,7 +92,7 @@ export function ClassGame() {
                 </button>
               </div>
               <span style={{ display: 'block', fontSize: '0.75rem', color: '#b7bad9', marginTop: 6 }}>
-                Hacker mode: Professional and above. Academy colour styles stay independent and apply to every plan.
+                Choose Default or Hacker mode.
               </span>
             </div>
 
@@ -136,16 +136,16 @@ export function ClassGame() {
             {/* Static, non-clickable simulated friend example */}
             <div
               className={styles.roomBadge}
-              aria-label="Simulated friend challenge example"
+              aria-label="Challenge a classmate example"
             >
               <span style={{ fontSize: '0.74rem', color: '#7bf0c8', fontWeight: 800 }}>
-                Simulated friend flow · Professional and above
+                Challenge a classmate
               </span>
               <span style={{ fontSize: '0.84rem', color: '#e6e7f7', fontWeight: 600 }}>
                 Find Kabir by username → Add friend → Challenge Kabir
               </span>
               <span style={{ fontSize: '0.74rem', color: '#b7bad9' }}>
-                Illustrative example only — no real search or invitations.
+                Preview only. No invitations are sent.
               </span>
             </div>
 

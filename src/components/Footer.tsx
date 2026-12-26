@@ -15,9 +15,8 @@ export function Footer({ config = SITE_CONFIG }: { config?: SiteConfig }) {
               <span>Lingo · by Niksau Studio</span>
             </a>
             <p className={styles.note}>
-              Local preview notice: any academy name, logo, colour choice, typed
-              topic, quiz answer or game round stays inside your browser tab for
-              this visit. No student records are stored.
+              Your uploaded logo and sample answers stay in your browser. When you
+              open an enquiry, you choose which details to share with WhatsApp.
             </p>
           </div>
 

@@ -20,7 +20,7 @@ export function LiveBeta({
           title={
             config.betaEnabled
               ? 'Try the working beta.'
-              : 'Request access to the working beta.'
+              : 'Request beta access.'
           }
           lead="Explore lessons, practise a topic or start a game in Lingo. This is the current Lingo experience. Your institute's branding appears here in the concept preview and is applied to your own edition during setup."
         />
@@ -63,8 +63,8 @@ export function LiveBeta({
             </p>
             <p style={{ fontSize: '0.84rem', color: 'var(--color-muted)' }}>
               {config.betaEnabled
-                ? 'Public beta links open the separate Lingo app in a new tab.'
-                : 'Direct public beta access is currently request-only. Use Request access to the working beta or Try a sample now.'}
+                ? 'Public beta links open the separate Lingo app in a new tab. An account may be needed.'
+                : 'Try a sample here, or request access to the working app.'}
             </p>
           </div>
         </div>

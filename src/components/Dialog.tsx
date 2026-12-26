@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import styles from './Dialog.module.css'
 
@@ -71,7 +72,7 @@ export function Dialog({
 
   if (!open) return null
 
-  return (
+  return createPortal(
     <div
       className={styles.backdrop}
       onClick={(event) => {
@@ -104,6 +105,7 @@ export function Dialog({
         </div>
         <div className={styles.body}>{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

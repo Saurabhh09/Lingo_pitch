@@ -465,7 +465,7 @@ export function BrandStudio({
                 }
               />
               <span className={styles.helper}>
-                Empty falls back to &ldquo;Your Academy&rdquo;. Updates every screen live.
+                Type your academy’s name to see it on the app.
               </span>
             </div>
 

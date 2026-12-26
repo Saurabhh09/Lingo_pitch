@@ -29,15 +29,14 @@ export const PRICING_SUBHEADING =
 export const FEE_LABEL = 'One-time setup and customisation'
 
 export const PRICING_FOOTNOTE =
-  'We’ll confirm the full scope and ongoing costs in writing before your 50% advance.'
+  'We’ll confirm the scope and ongoing costs in writing before your 50% advance.'
 
 export const ADD_ONS_HEADING = 'Need something extra for your academy?'
 
 export const ADD_ONS_SUBHEADING =
-  'Want learners to practise from your own course material, or teachers to set weekly assignments? Select the features you’d like us to explore.'
+  'Select the features you’d like to explore. We’ll check what’s possible and quote separately before development.'
 
-export const ADD_ONS_NOTE =
-  'Optional paid add-ons for any plan. We’ll check feasibility and quote separately before development.'
+export const ADD_ONS_NOTE = 'Optional paid add-ons'
 
 export const ADD_ONS_CTA = 'Discuss custom features'
 
@@ -51,7 +50,7 @@ export const PLANS: readonly PlanDefinition[] = [
     id: 'basic',
     name: 'Basic',
     priceINR: 9999,
-    lead: 'For learners practising on their own',
+    lead: 'Independent practice',
     features: [
       'Branded web app with individual accounts',
       'English lessons, vocabulary and speaking practice',
@@ -68,7 +67,7 @@ export const PLANS: readonly PlanDefinition[] = [
     name: 'Professional',
     priceINR: 29999,
     badge: 'Recommended for groups',
-    lead: 'For classmates practising together',
+    lead: 'Social learning and group challenges',
     features: [
       'Everything in Basic, plus a branded Android build',
       'AI practice on custom topics for eligible learners',
@@ -85,7 +84,7 @@ export const PLANS: readonly PlanDefinition[] = [
     id: 'premium',
     name: 'Premium',
     priceINR: 49999,
-    lead: 'For teachers managing batches',
+    lead: 'Teacher-led batch management',
     features: [
       'Everything in Professional',
       'Teacher login and dashboard',
@@ -94,7 +93,7 @@ export const PLANS: readonly PlanDefinition[] = [
       'Send in-app announcements to one batch or everyone',
     ],
     scopeNote:
-      'Teacher tools are built to the agreed scope after order confirmation. They aren’t in the current beta.',
+      'Teacher tools are built after order confirmation and aren’t in the current beta.',
     revisions: 3,
     bugFixDays: 60,
     cta: 'Discuss Premium',

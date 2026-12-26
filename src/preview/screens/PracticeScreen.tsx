@@ -41,7 +41,7 @@ export function PracticeScreen() {
       </div>
 
       <p className={styles.screenSub} style={{ fontSize: '0.72rem' }}>
-        Informative mode examples — no microphone permissions requested. Custom-topic AI practice: Professional and above.
+        Six sample topics. No sign-up needed. Custom AI topics: Professional and above.
       </p>
 
       <div className={styles.chipRow} role="group" aria-label="Sample practice topics">

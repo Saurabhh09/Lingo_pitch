@@ -42,18 +42,20 @@ describe('site config & release switches', () => {
     expect(normalizeWhatsappNumber('')).toBe('')
   })
 
-  it('hides draft prices in unapproved production builds and shows them when approved or in dev', () => {
+  it('keeps approved prices visible when VITE_PRICING_APPROVED is missing, and respects explicit "false"', () => {
+    const prodDefault = buildSiteConfig({ DEV: false })
+    expect(prodDefault.showDraftPrices).toBe(true)
+    expect(prodDefault.pricingApproved).toBe(true)
+    expect(prodDefault.betaEnabled).toBe(false)
+    expect(prodDefault.betaUrl).toBe('https://lingo-ruby-three.vercel.app/')
+
     const prodOff = buildSiteConfig({ VITE_PRICING_APPROVED: 'false', DEV: false })
     expect(prodOff.showDraftPrices).toBe(false)
     expect(prodOff.betaEnabled).toBe(false)
-    expect(prodOff.betaUrl).toBe('https://lingo-ruby-three.vercel.app/')
 
     const prodOn = buildSiteConfig({ VITE_PRICING_APPROVED: 'true', VITE_BETA_ENABLED: 'true', DEV: false })
     expect(prodOn.showDraftPrices).toBe(true)
     expect(prodOn.betaEnabled).toBe(true)
-
-    const devOff = buildSiteConfig({ VITE_PRICING_APPROVED: 'false', DEV: true })
-    expect(devOff.showDraftPrices).toBe(true)
   })
 })
 
@@ -158,7 +160,7 @@ describe('enquiry builder', () => {
       showPrices: true,
     })
     expect(msg).toBe(
-      'Hi Niksau Studio, I’m interested in Professional for Riverstone English Academy at ₹29,999. Could you also quote separately for curriculum integration and assignment management? I’d like to understand the setup and ongoing costs.',
+      'Hi Niksau Studio, I’m interested in Professional for Riverstone English Academy at ₹29,999. Could you quote separately for curriculum integration and assignment management? I’d also like to understand the setup and running costs.',
     )
 
     const hiddenPriceMsg = buildEnquiryMessage({
@@ -178,7 +180,7 @@ describe('enquiry builder', () => {
       showPrices: false,
     })
     expect(hiddenPriceMsg).not.toContain('₹')
-    expect(hiddenPriceMsg).toContain('Could you share a quote?')
+    expect(hiddenPriceMsg).toContain('Could you share a quote and explain the setup and running costs?')
   })
 
   it('keeps design style and plan independent and encodes newlines & ampersands once', () => {
@@ -207,10 +209,10 @@ describe('enquiry builder', () => {
     expect(decodeURIComponent(url!.split('?text=')[1]!)).toBe(msg)
 
     expect(buildWhatsappUrl('', msg)).toBeNull()
-    expect(getEnquiryCtaLabel({ whatsappConfigured: false })).toBe('Prepare an enquiry')
+    expect(getEnquiryCtaLabel({ whatsappConfigured: false })).toBe('Write my enquiry')
     expect(getEnquiryCtaLabel({ whatsappConfigured: true })).toBe('Discuss my app on WhatsApp')
     expect(getEnquiryCtaLabel({ whatsappConfigured: true, isBetaRequest: true })).toBe(
-      'Request access to the working beta',
+      'Request beta access',
     )
   })
 })

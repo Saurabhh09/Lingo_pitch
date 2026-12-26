@@ -20,7 +20,11 @@ export function ProgressStory() {
         <SectionHeading
           eyebrow="Progress and practical value"
           title="Give learners a reason to come back tomorrow."
-          lead="All totals below belong to Mira, the fictional sample learner shared across this preview."
+          lead={
+            state.hasCompletedAnyActivity
+              ? `Mira gained +${stats.xpGained} XP from your answers in this visit.`
+              : 'Answer a question to see Mira’s sample progress change.'
+          }
         />
 
         <div className={styles.metricsRow}>

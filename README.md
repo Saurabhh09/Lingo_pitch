@@ -40,11 +40,11 @@ All business terms, release switches, pricing figures and destinations are centr
 
 | Setting | File / Env Var | Default | Notes |
 |---|---|---|---|
-| Public beta link switch | `VITE_BETA_ENABLED` (`src/config/site.ts`) | `false` | Strictly parsed against `"true"`. When `false`, the beta URL is omitted from the DOM and all CTAs show **Request access to the working beta**. |
+| Public beta link switch | `VITE_BETA_ENABLED` (`src/config/site.ts`) | `false` | Strictly parsed against `"true"`. When `false`, `BetaLink` CTAs show **Request beta access** (the header & mobile hero include the explicit **Test beta app ↗** button requested by the owner). |
 | Working beta URL | `src/config/site.ts` (`betaUrl`) | `https://lingo-ruby-three.vercel.app/` | Single source of truth. Never embedded in an iframe. |
-| Pricing visibility switch | `VITE_PRICING_APPROVED` (`src/config/site.ts`) | `false` | Strictly parsed against `"true"`. Unapproved production builds display **Request a quote**. Local `npm run dev` shows draft figures for review. |
+| Pricing visibility switch | `VITE_PRICING_APPROVED` (`src/config/site.ts`) | `true` (default when unset) | Approved prices (`₹9,999` / `₹29,999` / `₹49,999`) stay visible on normal production builds even when unset. Only an explicit `"false"` switches to quote-only mode. |
 | Plan fees & copy | `src/data/plans.ts` | ₹9,999 / ₹29,999 / ₹49,999 + 6 optional add-ons | Edit fee amounts, revisions, bug-fix periods, comparison & add-ons here only. |
-| WhatsApp number | `VITE_WHATSAPP_NUMBER` (`src/config/site.ts`) | blank | Digits only with country code, no leading zero, 8–15 digits (e.g. `9198XXXXXXXX`). When blank or invalid, CTAs show **Prepare an enquiry** with Copy fallback. |
+| WhatsApp number | `VITE_WHATSAPP_NUMBER` (`src/config/site.ts`) | blank | Digits only with country code, no leading zero, 8–15 digits (e.g. `9198XXXXXXXX`). When blank or invalid, CTAs show **Write my enquiry** with Copy fallback. |
 | Optional site origin | `VITE_SITE_ORIGIN` (`src/config/site.ts`) | blank | Used only for canonical / Open Graph URL metadata once confirmed. |
 | Academy design presets | `src/data/academyStyles.ts` | Professional, Playful, Minimal, Futuristic | Initial colours, radii, borders and default appearance. |
 | Sample quizzes & game | `src/data/scenarios.ts` | 6 prepared topics + 1 vocab lesson + 1 game round | Fictional learner Mira (`7` days, `1,240` XP, `45` words, `8` lessons). |

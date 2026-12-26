@@ -23,7 +23,11 @@ export interface EnquiryContext {
 }
 
 function formatList(items: readonly string[]): string {
-  const lowered = items.map((item) => item.toLowerCase())
+  const unique = Array.from(
+    new Set(items.map((item) => item.trim()).filter((item) => item.length > 0)),
+  )
+  const lowered = unique.map((item) => item.toLowerCase())
+  if (lowered.length === 0) return ''
   if (lowered.length === 1) return lowered[0]!
   if (lowered.length === 2) return `${lowered[0]} and ${lowered[1]}`
   return `${lowered.slice(0, -1).join(', ')} and ${lowered[lowered.length - 1]}`
@@ -33,9 +37,9 @@ function formatList(items: readonly string[]): string {
  * Generates an accurate, plain-text enquiry message.
  * - Never leaks the untouched "Maple English Academy" default.
  * - Omits plan and price if no plan was chosen.
- * - Asks for a quote if prices are hidden.
+ * - Asks for a quote if prices are explicitly hidden.
  * - Keeps design style (e.g. Professional design) strictly independent of plan (e.g. Professional plan).
- * - Never transmits logos, topics, quizzes or learner data.
+ * - Excludes uploaded logos, quiz answers, practice topics and learner details.
  */
 export function buildEnquiryMessage(ctx: EnquiryContext): string {
   const cleanInstitute = ctx.institute.trim()
@@ -43,8 +47,8 @@ export function buildEnquiryMessage(ctx: EnquiryContext): string {
   const hasCustomInstitute = ctx.instituteEdited && cleanInstitute.length > 0
   const hasCustomApp = ctx.appNameEdited && cleanApp.length > 0
   const hasStyleChoice = ctx.styleEdited || ctx.colorsEdited
-  const addOnsList = ctx.selectedAddOns.filter((item) => item.trim().length > 0)
-  const hasAddOns = addOnsList.length > 0
+  const formattedAddOns = formatList(ctx.selectedAddOns)
+  const hasAddOns = formattedAddOns.length > 0
   const plan = ctx.selectedPlan ? PLAN_MAP[ctx.selectedPlan] : null
 
   if (ctx.intent === 'beta') {
@@ -60,42 +64,42 @@ export function buildEnquiryMessage(ctx: EnquiryContext): string {
       )
     }
     if (hasAddOns) {
-      parts.push(
-        `Could you also quote separately for ${formatList(addOnsList)}?`,
-      )
+      parts.push(`Could you quote separately for ${formattedAddOns}?`)
     }
-    parts.push('Could you share the next steps for evaluating the beta with adult learners?')
+    parts.push('Please share how I can try the working beta.')
     return parts.join('\n\n')
   }
 
   const lines: string[] = []
 
-  // Opening sentence matching requested enquiry structure
   if (plan) {
     const forPart = hasCustomInstitute ? ` for ${cleanInstitute}` : ''
     const pricePart = ctx.showPrices ? ` at ${formatInr(plan.priceINR)}` : ''
     let sentence = `Hi Niksau Studio, I’m interested in ${plan.name}${forPart}${pricePart}.`
     if (hasAddOns) {
-      sentence += ` Could you also quote separately for ${formatList(addOnsList)}?`
+      sentence += ` Could you quote separately for ${formattedAddOns}?`
+      sentence += ' I’d also like to understand the setup and running costs.'
     } else if (!ctx.showPrices) {
-      sentence += ' Could you share a quote?'
+      sentence += ' Could you share a quote and explain the setup and running costs?'
+    } else {
+      sentence += ' I’d like to understand the setup and running costs.'
     }
-    sentence += ' I’d like to understand the setup and ongoing costs.'
     lines.push(sentence)
   } else {
     let sentence = hasCustomInstitute
       ? `Hi Niksau Studio, I explored the Lingo preview for ${cleanInstitute}.`
       : 'Hi Niksau Studio, I explored the Lingo for Institutes preview.'
     if (hasAddOns) {
-      sentence += ` Could you quote separately for ${formatList(addOnsList)}?`
+      sentence += ` Could you quote separately for ${formattedAddOns}?`
+      sentence += ' I’d also like to understand the setup and running costs.'
+    } else if (!ctx.showPrices) {
+      sentence += ' Could you share a quote and explain the setup and running costs?'
+    } else {
+      sentence += ' I’d like help choosing a plan and understanding the setup and running costs.'
     }
-    sentence += ctx.showPrices
-      ? ' I’d like help choosing a plan and understanding the setup and ongoing costs.'
-      : ' Could you share a quote and help me understand the setup and ongoing costs?'
     lines.push(sentence)
   }
 
-  // Optional app name / design direction kept explicitly distinct from plan
   if (hasCustomApp || hasStyleChoice) {
     const stylePreset = ACADEMY_STYLE_MAP[ctx.style]
     const details: string[] = []
@@ -123,6 +127,6 @@ export function getEnquiryCtaLabel(options: {
   whatsappConfigured: boolean
   isBetaRequest?: boolean
 }): string {
-  if (options.isBetaRequest) return 'Request access to the working beta'
-  return options.whatsappConfigured ? 'Discuss my app on WhatsApp' : 'Prepare an enquiry'
+  if (options.isBetaRequest) return 'Request beta access'
+  return options.whatsappConfigured ? 'Discuss my app on WhatsApp' : 'Write my enquiry'
 }

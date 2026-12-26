@@ -68,10 +68,10 @@ export function TryPractice() {
         <SectionHeading
           eyebrow="Try a lesson in under a minute"
           title="Turn today's lesson into tonight's practice."
-          lead="Use the same local quiz engine that powers the app preview above. No sign-up, no network call and nothing typed here leaves your browser."
+          lead="See how your students could practise after class. Pick a situation and try a question in under a minute."
           badge={
             <span className={styles.preparedBadge}>
-              Prepared examples · custom-topic AI practice: Professional and above
+              Six sample topics. No sign-up needed.
             </span>
           }
         />
@@ -122,7 +122,7 @@ export function TryPractice() {
             )}
 
             <div>
-              <span className={styles.label}>Six prepared topics</span>
+              <span className={styles.label}>Six sample topics · Custom AI topics: Professional and above</span>
               <div className={styles.chipGrid} role="group" aria-label="Prepared practice topics">
                 {PRACTICE_SCENARIOS.map((sc) => {
                   const isCurrent = sc.id === activeScenario.id
@@ -150,7 +150,7 @@ export function TryPractice() {
               <div className={styles.namePair}>
                 <div>
                   <label htmlFor={learnerId} className={styles.label} style={{ fontSize: '0.8rem' }}>
-                    Sample name 1
+                    First character
                   </label>
                   <input
                     id={learnerId}
@@ -166,7 +166,7 @@ export function TryPractice() {
                 </div>
                 <div>
                   <label htmlFor={partnerId} className={styles.label} style={{ fontSize: '0.8rem' }}>
-                    Sample name 2
+                    Second character
                   </label>
                   <input
                     id={partnerId}
@@ -181,7 +181,7 @@ export function TryPractice() {
                   />
                 </div>
                 <p style={{ gridColumn: '1 / -1', fontSize: '0.78rem', color: 'var(--color-muted)' }}>
-                  Use made-up names only. Nothing typed here is sent anywhere.
+                  Use made-up names.
                 </p>
               </div>
             )}

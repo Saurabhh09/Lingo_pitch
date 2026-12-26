@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowUpRight, Menu } from 'lucide-react'
 import { SITE_CONFIG } from '../config/site'
 import { SproutMark } from './BrandAtoms'
-import { Button, ButtonLink } from './Button'
+import { ButtonLink } from './Button'
 import { Dialog } from './Dialog'
 import styles from './Header.module.css'
 
@@ -105,7 +105,7 @@ export function Header({ onJumpToStudio }: { onJumpToStudio: () => void }) {
         title="Navigate"
         subtitle="Lingo for Institutes by Niksau Studio"
       >
-        <div className={styles.mobileNav}>
+        <nav className={styles.mobileNav} aria-label="Mobile navigation">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
@@ -116,30 +116,7 @@ export function Header({ onJumpToStudio }: { onJumpToStudio: () => void }) {
               {item.label}
             </a>
           ))}
-          <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <Button
-              variant="primary"
-              full
-              onClick={() => {
-                setMenuOpen(false)
-                onJumpToStudio()
-              }}
-            >
-              Preview your app
-            </Button>
-            <ButtonLink
-              variant="secondary"
-              full
-              href={SITE_CONFIG.betaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-            >
-              <span>Test beta app</span>
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </ButtonLink>
-          </div>
-        </div>
+        </nav>
       </Dialog>
     </header>
   )

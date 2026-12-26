@@ -16,12 +16,16 @@ export function EnquirySheet({ config = SITE_CONFIG }: { config?: SiteConfig }) 
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const [draft, setDraft] = useState('')
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'fallback'>('idle')
+  const userEditedRef = useRef(false)
+  const prevOpenRef = useRef(false)
 
   const showPrices = config.showDraftPrices
 
-  useEffect(() => {
-    if (!state.enquiryOpen) return
-    const nextMessage = buildEnquiryMessage({
+  const computeMessage = (
+    planOverride?: PlanId | null,
+    addOnsOverride?: readonly string[],
+  ) =>
+    buildEnquiryMessage({
       intent: state.enquiryIntent,
       institute: state.brand.institute,
       appName: state.brand.appName,
@@ -33,29 +37,22 @@ export function EnquirySheet({ config = SITE_CONFIG }: { config?: SiteConfig }) 
       secondary: state.brand.secondary,
       colorsEdited: state.brand.colorsEdited,
       appearance: state.brand.appearance,
-      selectedPlan: state.selectedPlan,
-      selectedAddOns: state.selectedAddOns,
+      selectedPlan: planOverride !== undefined ? planOverride : state.selectedPlan,
+      selectedAddOns: addOnsOverride !== undefined ? addOnsOverride : state.selectedAddOns,
       showPrices,
     })
-    setDraft(nextMessage)
-    setCopyStatus('idle')
-  }, [
-    state.enquiryOpen,
-    state.enquiryIntent,
-    state.brand.institute,
-    state.brand.appName,
-    state.brand.instituteEdited,
-    state.brand.appNameEdited,
-    state.brand.style,
-    state.brand.styleEdited,
-    state.brand.primary,
-    state.brand.secondary,
-    state.brand.colorsEdited,
-    state.brand.appearance,
-    state.selectedPlan,
-    state.selectedAddOns,
-    showPrices,
-  ])
+
+  // Refresh message when opening a fresh enquiry; never overwrite user edits while open
+  useEffect(() => {
+    const justOpened = state.enquiryOpen && !prevOpenRef.current
+    prevOpenRef.current = state.enquiryOpen
+    if (justOpened) {
+      userEditedRef.current = false
+      setDraft(computeMessage())
+      setCopyStatus('idle')
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.enquiryOpen])
 
   const stylePreset = ACADEMY_STYLE_MAP[state.brand.style]
   const whatsappUrl = config.whatsappConfigured
@@ -79,6 +76,24 @@ export function EnquirySheet({ config = SITE_CONFIG }: { config?: SiteConfig }) 
 
   const handleSelectPlan = (plan: PlanId | null) => {
     dispatch({ type: 'SELECT_PLAN', plan })
+    setDraft(computeMessage(plan, state.selectedAddOns))
+    userEditedRef.current = false
+  }
+
+  const handleToggleAddOn = (addOn: string) => {
+    const exists = state.selectedAddOns.includes(addOn)
+    const nextAddOns = exists
+      ? state.selectedAddOns.filter((item) => item !== addOn)
+      : [...state.selectedAddOns, addOn]
+    dispatch({ type: 'TOGGLE_ADD_ON', addOn })
+    setDraft(computeMessage(state.selectedPlan, nextAddOns))
+    userEditedRef.current = false
+  }
+
+  const handleClearAddOns = () => {
+    dispatch({ type: 'CLEAR_ADD_ONS' })
+    setDraft(computeMessage(state.selectedPlan, []))
+    userEditedRef.current = false
   }
 
   const instituteSummary =
@@ -159,7 +174,7 @@ export function EnquirySheet({ config = SITE_CONFIG }: { config?: SiteConfig }) 
               <button
                 type="button"
                 className={styles.clearBtn}
-                onClick={() => dispatch({ type: 'CLEAR_ADD_ONS' })}
+                onClick={handleClearAddOns}
               >
                 Clear all
               </button>
@@ -174,7 +189,7 @@ export function EnquirySheet({ config = SITE_CONFIG }: { config?: SiteConfig }) 
                   type="button"
                   className={`${styles.addOnChip} ${selected ? styles.addOnChipActive : ''}`}
                   aria-pressed={selected}
-                  onClick={() => dispatch({ type: 'TOGGLE_ADD_ON', addOn })}
+                  onClick={() => handleToggleAddOn(addOn)}
                 >
                   {addOn}
                 </button>
@@ -192,7 +207,10 @@ export function EnquirySheet({ config = SITE_CONFIG }: { config?: SiteConfig }) 
             id={messageId}
             className={styles.textarea}
             value={draft}
-            onChange={(event) => setDraft(event.target.value)}
+            onChange={(event) => {
+              userEditedRef.current = true
+              setDraft(event.target.value)
+            }}
           />
         </div>
 

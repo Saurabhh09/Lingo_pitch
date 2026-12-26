@@ -19,6 +19,18 @@ export function parseStrictBoolean(value: string | undefined): boolean {
 }
 
 /**
+ * Approved-by-default parser for public pricing visibility.
+ * Missing or empty VITE_PRICING_APPROVED keeps approved prices visible in production.
+ * Only an explicit "false" switches the site into quote-only mode.
+ */
+export function parsePricingVisibility(value: string | undefined): boolean {
+  if (value === undefined) return true
+  const trimmed = value.trim()
+  if (trimmed === '') return true
+  return trimmed !== 'false'
+}
+
+/**
  * Validates an international WhatsApp number:
  * digits only, country code included, no leading zero, 8–15 digits.
  */
@@ -37,9 +49,11 @@ export function buildSiteConfig(env: {
   DEV?: boolean
 }): SiteConfig {
   const betaEnabled = parseStrictBoolean(env.VITE_BETA_ENABLED)
-  const pricingApproved = parseStrictBoolean(env.VITE_PRICING_APPROVED)
+  const pricingApproved = parsePricingVisibility(env.VITE_PRICING_APPROVED)
   const whatsappNumber = normalizeWhatsappNumber(env.VITE_WHATSAPP_NUMBER)
-  const siteOrigin = (env.VITE_SITE_ORIGIN ?? '').trim().replace(/\/+$/, '')
+  const siteOrigin = (env.VITE_SITE_ORIGIN ?? 'https://lingopitch.vercel.app')
+    .trim()
+    .replace(/\/+$/, '')
 
   return {
     productName: 'Lingo',
@@ -50,7 +64,7 @@ export function buildSiteConfig(env: {
     betaUrl: 'https://lingo-ruby-three.vercel.app/',
     betaEnabled,
     pricingApproved,
-    showDraftPrices: pricingApproved || Boolean(env.DEV),
+    showDraftPrices: pricingApproved,
     siteOrigin,
     whatsappNumber,
     whatsappConfigured: whatsappNumber.length > 0,

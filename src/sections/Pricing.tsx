@@ -180,7 +180,12 @@ export function Pricing({ config = SITE_CONFIG }: { config?: SiteConfig }) {
           </div>
 
           <div className={styles.addOnsFooter}>
-            <p className={styles.addOnsNote}>{ADD_ONS_NOTE}</p>
+            <p className={styles.addOnsNote}>
+              {ADD_ONS_NOTE} ·{' '}
+              <strong aria-live="polite">
+                {state.selectedAddOns.length} selected
+              </strong>
+            </p>
             <div className={styles.addOnsActions}>
               {state.selectedAddOns.length > 0 && (
                 <Button
@@ -189,7 +194,7 @@ export function Pricing({ config = SITE_CONFIG }: { config?: SiteConfig }) {
                   onClick={() => dispatch({ type: 'CLEAR_ADD_ONS' })}
                 >
                   <X size={15} aria-hidden="true" />
-                  <span>Clear all ({state.selectedAddOns.length})</span>
+                  <span>Clear all</span>
                 </Button>
               )}
               <Button

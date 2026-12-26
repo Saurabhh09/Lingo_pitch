@@ -31,7 +31,7 @@ export function BetaLink({
         className={className}
         onClick={() => dispatch({ type: 'OPEN_ENQUIRY', intent: 'beta' })}
       >
-        Request access to the working beta
+        Request beta access
       </Button>
     )
   }

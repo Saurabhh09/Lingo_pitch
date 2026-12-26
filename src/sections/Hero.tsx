@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import {
+  ArrowUpRight,
   CheckCircle2,
   Flame,
   Gamepad2,
@@ -123,6 +124,16 @@ export function Hero({
                 }}
               >
                 Preview your own app
+              </ButtonLink>
+              <ButtonLink
+                variant="secondary"
+                className={styles.mobileBetaBtn}
+                href={config.betaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Test beta app</span>
+                <ArrowUpRight size={17} aria-hidden="true" />
               </ButtonLink>
               <BetaLink variant="secondary" config={config} />
             </div>

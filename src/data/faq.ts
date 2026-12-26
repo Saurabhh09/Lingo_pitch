@@ -24,7 +24,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     id: 'lesson-topics',
     question: 'Can we use our own lesson topics?',
     answer:
-      'Custom-topic AI practice for eligible learners is included in Professional and Premium, while Basic uses ready-made topics for independent practice. On this preview page, six prepared examples run locally so nothing is transmitted.',
+      'Custom-topic AI practice for eligible learners is included in Professional and Premium, while Basic uses ready-made topics for independent practice. Six sample topics are available to try right here without signing up.',
   },
   {
     id: 'trainer-join',

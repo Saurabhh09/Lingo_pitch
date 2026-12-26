@@ -9,7 +9,7 @@ export function Process() {
         <SectionHeading
           eyebrow="How setup works"
           title="Six clear steps before launch."
-          lead="Explore → Discuss needs → Approve written scope → Confirm with 50% advance → Customise and test → Review, settle balance and launch."
+          lead="We approve scope and ongoing costs in writing before you make any payment."
         />
 
         <ol className={styles.stepsGrid} style={{ listStyle: 'none', padding: 0 }}>

@@ -32,9 +32,28 @@
 
 .ctas {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
   width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .ctas {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+.mobileBetaBtn {
+  display: inline-flex;
+}
+
+@media (min-width: 1024px) {
+  .mobileBetaBtn {
+    display: none;
+  }
 }
 
 .micro {
